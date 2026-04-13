@@ -1,0 +1,59 @@
+name: CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cd-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      # Docker build + push (adapt for your registry)
+      # - name: Login to container registry
+      #   run: docker login ...
+      # - name: Build and push images
+      #   run: |
+      #     docker build -t registry/api:${{ github.sha }} apps/api
+      #     docker build -t registry/web:${{ github.sha }} apps/web
+      #     docker push registry/api:${{ github.sha }}
+      #     docker push registry/web:${{ github.sha }}
+
+  deploy-staging:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: echo "Deploy to staging — adapt for your infra"
+      # Example: az containerapp update, kubectl apply, etc.
+
+  smoke-test:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          # Health checks against staging
+          curl -sf https://staging-api.example.com/health || exit 1
+          curl -sf https://staging.example.com || exit 1
+
+  deploy-production:
+    needs: smoke-test
+    runs-on: ubuntu-latest
+    environment: production  # Requires manual approval in GitHub
+    steps:
+      - run: echo "Deploy to production — adapt for your infra"

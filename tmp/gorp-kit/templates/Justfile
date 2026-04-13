@@ -1,0 +1,119 @@
+# gorp-kit Justfile — single CLI entry point for the gorp-kit project
+# Usage: just <target> [args...]
+
+# ---------------------------------------------------------------------------
+# Variables
+# ---------------------------------------------------------------------------
+
+SPRINT_FILE  := ".gorp/plans/current-sprint.md"
+JOURNAL_DIR  := ".gorp/journal"
+DATE         := `date +%Y-%m-%d`
+
+# ---------------------------------------------------------------------------
+# Sprint lifecycle
+# ---------------------------------------------------------------------------
+
+# Launch Robo in interactive mode to plan a sprint
+sprint-plan:
+    claude --agent robo
+
+# Mark a sprint as approved and tag it in git
+sprint-approve NAME:
+    sed -i '' 's/Status: Planning/Status: Approved/' {{SPRINT_FILE}}
+    git add {{SPRINT_FILE}}
+    git commit -m "sprint({{NAME}}): approved on {{DATE}}"
+    git tag "sprint/{{NAME}}/approved"
+
+# Run the hardened dispatch script for a sprint
+sprint-run NAME:
+    ./scripts/dispatch.sh {{NAME}}
+
+# Show current sprint status by extracting the task table
+sprint-status:
+    grep -A 100 '| Task' {{SPRINT_FILE}} | grep '|'
+
+# ---------------------------------------------------------------------------
+# Quality gates
+# ---------------------------------------------------------------------------
+
+# Run quality gate checks (types, lint, format, build, test, or all)
+gate TARGET='all':
+    ./scripts/quality-gate.sh {{TARGET}}
+
+# Type-check the project
+types: (gate "types")
+
+# Lint the project
+lint: (gate "lint")
+
+# Format the project
+format: (gate "format")
+
+# Build the project
+build: (gate "build")
+
+# Run the test suite
+test: (gate "test")
+
+# ---------------------------------------------------------------------------
+# Agent operations
+# ---------------------------------------------------------------------------
+
+# Launch an agent interactively
+agent NAME:
+    claude --agent {{NAME}}
+
+# Dispatch a single agent with a task prompt headlessly
+dispatch AGENT TASK:
+    claude --agent {{AGENT}} --print "{{TASK}}"
+
+# ---------------------------------------------------------------------------
+# Journal / monitoring
+# ---------------------------------------------------------------------------
+
+# Show the latest journal entry for an agent
+journal AGENT:
+    cat "$(ls -t {{JOURNAL_DIR}}/{{AGENT}}-*.md | head -1)"
+
+# Validate a journal entry for an agent and task
+journal-validate AGENT TASK_ID:
+    ./scripts/validate-journal.sh {{AGENT}} {{TASK_ID}}
+
+# Show current sprint status (alias)
+status: sprint-status
+
+# Show the dispatch log for a sprint
+log SPRINT:
+    cat {{JOURNAL_DIR}}/dispatch-{{SPRINT}}-*.log
+
+# ---------------------------------------------------------------------------
+# Docker
+# ---------------------------------------------------------------------------
+
+# Run preflight checks for Docker Compose
+preflight:
+    ./scripts/preflight-compose.sh
+
+# Start services in the background
+up:
+    docker compose up -d
+
+# Stop services
+down:
+    docker compose down
+
+# Tail logs for a service
+logs SERVICE='api':
+    docker compose logs -f {{SERVICE}}
+
+# ---------------------------------------------------------------------------
+# Utilities
+# ---------------------------------------------------------------------------
+
+# Remove dispatch JSON output files
+clean:
+    rm -f {{JOURNAL_DIR}}/*.json
+
+# List all available targets
+help:
+    @just --list
