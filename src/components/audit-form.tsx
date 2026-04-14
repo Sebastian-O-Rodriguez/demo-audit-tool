@@ -29,7 +29,11 @@ export function AuditForm({ onResult, onError, onLoading }: AuditFormProps) {
 
   function handlePreset(index: number) {
     const preset = presets[index];
-    setInput(preset.input);
+    setInput({
+      businessDescription: preset.input.businessDescription,
+      websiteUrl: preset.input.websiteUrl ?? "",
+      businessType: preset.input.businessType ?? "",
+    });
   }
 
   async function handleSubmit(e: React.FormEvent) {

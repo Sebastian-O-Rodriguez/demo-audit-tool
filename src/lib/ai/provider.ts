@@ -62,6 +62,7 @@ export async function generateAudit(input: AuditInput): Promise<AuditOutput> {
 
   if (!response.ok) {
     const errorBody = await response.text();
+    console.error(`[provider] API ${response.status}:`, errorBody);
     throw new Error(`API error (${response.status}): ${errorBody}`);
   }
 
