@@ -56,20 +56,20 @@ export function AuditResults({ data }: AuditResultsProps) {
       {/* Summary bar */}
       <div className="rounded-lg border bg-muted/30 px-6 py-5 text-center">
         <p className="text-sm font-medium text-muted-foreground">
-          Your audit is ready
+          Audit complete
         </p>
         <p className="mt-1 text-lg font-semibold">
-          {data.gaps.length} gaps · {data.quickWins.length} quick wins ·{" "}
-          {data.impacts.length} impact areas
+          {data.gaps.length} problems · {data.quickWins.length} actions ·{" "}
+          {data.impacts.length} results
         </p>
       </div>
 
-      {/* 01 — Gaps */}
+      {/* 01 - Problems */}
       <section>
         <SectionHeader
           number="01"
-          title="Biggest Gaps"
-          subtitle="What's broken or missing — concrete problems costing you money"
+          title="Problems"
+          subtitle="What is broken and what it costs you"
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.gaps.map((gap, i) => (
@@ -100,12 +100,12 @@ export function AuditResults({ data }: AuditResultsProps) {
         </div>
       </section>
 
-      {/* 02 — Quick Wins */}
+      {/* 02 - Actions */}
       <section>
         <SectionHeader
           number="02"
-          title="Quick Wins"
-          subtitle="What you can do this week — immediate, low-barrier actions"
+          title="Actions"
+          subtitle="Fix these first, starting this week"
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.quickWins.map((win, i) => (
@@ -134,12 +134,12 @@ export function AuditResults({ data }: AuditResultsProps) {
         </div>
       </section>
 
-      {/* 03 — Impact */}
+      {/* 03 - Results */}
       <section>
         <SectionHeader
           number="03"
-          title="Projected Impact"
-          subtitle="What changes if you act — before and after, with numbers"
+          title="Results"
+          subtitle="Before and after, with numbers"
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.impacts.map((impact, i) => (
@@ -167,12 +167,12 @@ export function AuditResults({ data }: AuditResultsProps) {
         </div>
       </section>
 
-      {/* 04 — System Recommendation */}
+      {/* 04 - Recommendation */}
       <section>
         <SectionHeader
           number="04"
-          title="Suggested System"
-          subtitle="What to build — the system that closes the gaps above"
+          title="Recommendation"
+          subtitle="The system that fixes the problems above"
         />
         <Card>
           <CardHeader>
@@ -224,15 +224,14 @@ export function AuditResults({ data }: AuditResultsProps) {
         </Card>
       </section>
 
-      {/* CTA — Next Step */}
+      {/* CTA */}
       <section className="rounded-lg border-2 border-primary/20 bg-primary/5 px-6 py-10 text-center">
         <h3 className="text-xl font-bold tracking-tight">
           Want this built for your business?
         </h3>
         <p className="mx-auto mt-3 max-w-lg text-sm text-muted-foreground">
-          We build the systems described above — custom internal tools,
-          automation workflows, and AI-powered dashboards tailored to your
-          operations.
+          We build the systems described above. Custom internal tools,
+          automation workflows, and dashboards tailored to your operations.
         </p>
         <div className="mt-6">
           <a

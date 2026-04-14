@@ -42,7 +42,7 @@ export function AuditForm({ onResult, onError, onLoading }: AuditFormProps) {
     const trimmed = input.businessDescription.trim();
     if (trimmed.length < MIN_LENGTH) {
       onError(
-        `Tell us a bit more — we need at least ${MIN_LENGTH} characters to give you a useful audit.`,
+        `Tell us a bit more. We need at least ${MIN_LENGTH} characters for a useful audit.`,
       );
       return;
     }
@@ -94,7 +94,7 @@ export function AuditForm({ onResult, onError, onLoading }: AuditFormProps) {
               </Label>
               <Textarea
                 id="businessDescription"
-                placeholder="Tell us about your business — what you sell, how you get customers, how many people on your team, what tools you use, and where things feel slow or manual. The more specific, the sharper your audit."
+                placeholder="Tell us about your business. What you sell, how you get customers, team size, tools you use, and where things feel slow or manual. More detail means sharper results."
                 value={input.businessDescription}
                 onChange={(e) =>
                   setInput({ ...input, businessDescription: e.target.value })
@@ -113,7 +113,7 @@ export function AuditForm({ onResult, onError, onLoading }: AuditFormProps) {
                 >
                   {isUnderLimit
                     ? `${MIN_LENGTH - charCount} more characters needed`
-                    : "More detail = more specific audit"}
+                    : "More detail, sharper results"}
                 </p>
                 <p
                   className={
@@ -160,8 +160,8 @@ export function AuditForm({ onResult, onError, onLoading }: AuditFormProps) {
               disabled={isSubmitting || isOverLimit}
             >
               {isSubmitting
-                ? "Analyzing your business..."
-                : "Run My Audit"}
+                ? "Reviewing your data..."
+                : "Run Audit"}
             </Button>
           </form>
         </CardContent>

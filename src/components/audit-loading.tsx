@@ -11,7 +11,7 @@ export function AuditLoading() {
       </div>
 
       {/* 4 sections */}
-      {["Biggest Gaps", "Quick Wins", "Projected Impact", "Suggested System"].map(
+      {["Problems", "Actions", "Results", "Recommendation"].map(
         (title, s) => (
           <div key={s} className="space-y-5">
             <div>
@@ -57,7 +57,7 @@ export function AuditLoading() {
       )}
 
       <p className="text-center text-sm text-muted-foreground">
-        Analyzing your business — this usually takes 5-10 seconds
+        Reviewing your data
       </p>
     </div>
   );

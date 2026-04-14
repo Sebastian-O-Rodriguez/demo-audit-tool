@@ -26,14 +26,12 @@ export default function Home() {
       <div className="border-b bg-muted/30 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            Find the gaps costing
+            Find the problems costing
             <br className="hidden sm:block" />
             {" "}your business money
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:mt-5 sm:text-lg">
-            Describe what you do. Get a structured audit in seconds — blind
-            spots, quick fixes, projected impact, and a system to tie it
-            together.
+            Enter your business data. See the problems. Get the actions.
           </p>
         </div>
       </div>

@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Business Audit | Guava AI",
+  title: "Business Audit | Guava AI",
   description:
-    "Get a structured AI-powered audit of your business — gaps, quick wins, impact analysis, and system recommendations in seconds.",
+    "Enter your business data. See the problems, get the actions, and know what to build.",
 };
 
 export default function RootLayout({

@@ -12,21 +12,21 @@ const agencyOutput: AuditOutput = {
     {
       title: "No lead scoring or routing",
       description:
-        "Every inbound lead gets the same treatment regardless of deal size — your closers waste time on $2K projects while $50K opportunities sit in a shared inbox.",
+        "Every inbound lead gets the same treatment regardless of deal size. Your closers waste time on $2K projects while $50K opportunities sit in a shared inbox.",
       severity: "high",
       category: "Sales",
     },
     {
       title: "Manual project scoping",
       description:
-        "Proposals take 3-5 days because each one is built from scratch — no templates, no reuse, no automated pricing based on project type.",
+        "Proposals take 3-5 days because each one is built from scratch. No templates, no reuse, no automated pricing based on project type.",
       severity: "high",
       category: "Operations",
     },
     {
       title: "Invisible client health signals",
       description:
-        "No system tracks response times, revision counts, or payment delays — churn risks surface only when the client sends a cancellation email.",
+        "No system tracks response times, revision counts, or payment delays. Churn risks surface only when the client sends a cancellation email.",
       severity: "medium",
       category: "Retention",
     },
@@ -64,7 +64,7 @@ const agencyOutput: AuditOutput = {
     {
       area: "Utilization",
       currentState: "15 hrs/week on admin and scoping",
-      potentialState: "3 hrs/week with templates + automation",
+      potentialState: "3 hrs/week with templates and automation",
       metric: "12 billable hours recovered per week",
     },
     {
@@ -77,7 +77,7 @@ const agencyOutput: AuditOutput = {
   systemRecommendation: {
     title: "Agency Command Center",
     description:
-      "A unified intake-to-delivery system that scores leads, generates proposals, and monitors client health — replacing your spreadsheet-and-email workflow with a single source of truth.",
+      "A unified intake-to-delivery system that scores leads, generates proposals, and monitors client health. Replaces your spreadsheet-and-email workflow with a single source of truth.",
     components: [
       "AI Lead Scorer & Router",
       "Proposal Generator with Pricing Engine",
@@ -95,21 +95,21 @@ const ecommerceOutput: AuditOutput = {
     {
       title: "No post-purchase follow-up",
       description:
-        "Customers buy once and never hear from you again — 68% of your revenue comes from first-time buyers with no retention mechanism.",
+        "Customers buy once and never hear from you again. 68% of your revenue comes from first-time buyers with no retention mechanism.",
       severity: "high",
       category: "Retention",
     },
     {
       title: "Manual inventory decisions",
       description:
-        "Restock decisions are made by gut feel and spreadsheet — last quarter you had $12K in dead stock and 3 stockouts on your best sellers.",
+        "Restock decisions are made by gut feel and spreadsheet. Last quarter you had $12K in dead stock and 3 stockouts on your best sellers.",
       severity: "high",
       category: "Operations",
     },
     {
       title: "Support eating into margins",
       description:
-        "Your 2-person support team spends 60% of their time answering \"where is my order\" — a question your shipping API already knows the answer to.",
+        "Your 2-person support team spends 60% of their time answering \"where is my order.\" A question your shipping API already knows the answer to.",
       severity: "medium",
       category: "Support",
     },
@@ -125,7 +125,7 @@ const ecommerceOutput: AuditOutput = {
     {
       title: "Add self-serve order tracking",
       description:
-        "Embed a tracking page that pulls from your shipping API — redirect support tickets there automatically.",
+        "Embed a tracking page that pulls from your shipping API. Redirect support tickets there automatically.",
       estimatedImpact: "50% reduction in WISMO tickets",
       effort: "low",
     },
@@ -160,7 +160,7 @@ const ecommerceOutput: AuditOutput = {
   systemRecommendation: {
     title: "E-commerce Growth Engine",
     description:
-      "An integrated retention and operations layer that sits on top of your store — automating post-purchase communication, surfacing restock signals, and deflecting support tickets before they reach a human.",
+      "An integrated retention and operations layer that sits on top of your store. Automates post-purchase communication, surfacing restock signals, and deflecting support tickets before they reach a human.",
     components: [
       "Post-Purchase Email Automation",
       "Self-Serve Order Tracking Portal",
@@ -178,21 +178,21 @@ const localServiceOutput: AuditOutput = {
     {
       title: "Leads lost after hours",
       description:
-        "40% of inquiries come in after 6pm — they go to voicemail and 70% never call back. Your competitors respond in minutes via text.",
+        "40% of inquiries come in after 6pm. They go to voicemail and 70% never call back. Your competitors respond in minutes via text.",
       severity: "high",
       category: "Sales",
     },
     {
       title: "No job costing visibility",
       description:
-        "You price jobs by experience, not data — no system tracks actual time, materials, or margin per job type. Some jobs lose money and you don't know which.",
+        "You price jobs by experience, not data. No system tracks actual time, materials, or margin per job type. Some jobs lose money and you don't know which.",
       severity: "high",
       category: "Profitability",
     },
     {
       title: "Zero online reviews strategy",
       description:
-        "You have 23 Google reviews vs. competitors averaging 150+ — satisfied customers leave without being asked, and unhappy ones post without you knowing.",
+        "You have 23 Google reviews vs. competitors averaging 150+. Satisfied customers leave without being asked, and unhappy ones post without you knowing.",
       severity: "medium",
       category: "Marketing",
     },
@@ -201,7 +201,7 @@ const localServiceOutput: AuditOutput = {
     {
       title: "Set up auto-text for missed calls",
       description:
-        "Configure an instant SMS reply when calls go to voicemail: 'Thanks for calling — we'll get back to you within 15 minutes.'",
+        "Configure an instant SMS reply when calls go to voicemail: 'Thanks for calling. We'll get back to you within 15 minutes.'",
       estimatedImpact: "Recapture 30% of after-hours leads",
       effort: "low",
     },
@@ -215,7 +215,7 @@ const localServiceOutput: AuditOutput = {
     {
       title: "Track time and materials per job",
       description:
-        "Start logging actual hours and material costs for each job in a simple form — even a shared spreadsheet beats nothing.",
+        "Start logging actual hours and material costs for each job in a simple form. Even a shared spreadsheet beats nothing.",
       estimatedImpact: "Identify money-losing job types within 30 days",
       effort: "medium",
     },
@@ -243,7 +243,7 @@ const localServiceOutput: AuditOutput = {
   systemRecommendation: {
     title: "Service Business Command Center",
     description:
-      "A mobile-first system that catches every lead, tracks every dollar, and builds your reputation on autopilot — designed for a team that runs the business from their truck, not a desk.",
+      "A mobile-first system that catches every lead, tracks every dollar, and builds your reputation on autopilot. Designed for a team that runs the business from their truck, not a desk.",
     components: [
       "Auto-Reply & Lead Capture Bot",
       "Job Costing & Margin Tracker",
@@ -259,7 +259,7 @@ const localServiceOutput: AuditOutput = {
 export const presets: PresetExample[] = [
   {
     label: "Digital Agency",
-    why: "Shows proposal automation + client retention — relatable for any service business buyer",
+    why: "Shows proposal automation and client retention. Relatable for any service business buyer",
     input: {
       businessDescription:
         "We're a 12-person digital marketing agency serving mid-market B2B clients. We handle SEO, paid media, and web development. Most leads come through referrals and our website. Proposals take 3-5 days to turn around. We use a mix of spreadsheets, Slack, and Asana to manage projects. Client communication happens mostly over email with no standardized check-in process.",
@@ -269,17 +269,17 @@ export const presets: PresetExample[] = [
   },
   {
     label: "E-commerce Brand",
-    why: "Shows repeat purchase + support deflection — every DTC founder immediately gets it",
+    why: "Shows repeat purchase and support deflection. Every DTC founder immediately gets it",
     input: {
       businessDescription:
-        "We sell premium home goods direct-to-consumer through Shopify. About $80K/month in revenue with 2,000 orders. Most customers buy once — repeat purchase rate is low. We spend $3K/month on Facebook and Instagram ads. Our 2-person support team handles ~150 tickets/week, mostly order tracking questions. Inventory management is manual via spreadsheets.",
+        "We sell premium home goods direct-to-consumer through Shopify. About $80K/month in revenue with 2,000 orders. Most customers buy once. Repeat purchase rate is low. We spend $3K/month on Facebook and Instagram ads. Our 2-person support team handles ~150 tickets/week, mostly order tracking questions. Inventory management is manual via spreadsheets.",
       businessType: "D2C E-commerce",
     },
     output: ecommerceOutput,
   },
   {
     label: "Home Services",
-    why: "Shows missed call capture + review automation — visceral pain point for any local business",
+    why: "Shows missed call capture and review automation. Visceral pain point for any local business",
     input: {
       businessDescription:
         "We're a residential HVAC and plumbing company with 8 technicians. We do about 200 jobs/month across installs, repairs, and maintenance. Most leads come from Google, Yelp, and word of mouth. We miss a lot of calls after business hours. Pricing is done by the owner based on experience. We have 23 Google reviews. Scheduling is managed through a shared calendar.",

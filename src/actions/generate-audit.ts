@@ -25,7 +25,7 @@ export async function generateAuditAction(
     };
   }
 
-  // Demo mode: always return locked preset outputs — zero variance
+  // Demo mode: always return locked preset outputs, zero variance
   const isDemoMode = process.env.DEMO_MODE === "true";
   const isMockMode =
     process.env.NEXT_PUBLIC_MOCK_MODE === "true" ||
@@ -56,7 +56,7 @@ export async function generateAuditAction(
     if (message.includes("API error (429)")) {
       return {
         success: false,
-        error: "Rate limited — please wait a moment and try again.",
+        error: "Rate limited. Please wait a moment and try again.",
       };
     }
 
@@ -66,7 +66,7 @@ export async function generateAuditAction(
     ) {
       return {
         success: false,
-        error: "API key issue — the audit service is temporarily unavailable.",
+        error: "The audit service is temporarily unavailable. Try again later.",
       };
     }
 
@@ -77,13 +77,13 @@ export async function generateAuditAction(
       return {
         success: false,
         error:
-          "The AI returned an unexpected format. Please try again — results vary between attempts.",
+          "Got an unexpected response. Please try again.",
       };
     }
 
     return {
       success: false,
-      error: "Something went wrong generating your audit. Please try again.",
+      error: "Something went wrong. Please try again.",
     };
   }
 }
