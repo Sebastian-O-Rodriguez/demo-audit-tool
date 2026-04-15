@@ -37,6 +37,12 @@ See exactly what system to build next.
 
 ![Recommendation](docs/assets/screenshot-recommendation.png)
 
+## Demo
+
+Watch a simple input turn into ranked problems, clear actions, and a system recommendation in seconds.
+
+![Demo](docs/assets/demo.gif)
+
 ---
 
 ## Example
