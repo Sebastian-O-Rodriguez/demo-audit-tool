@@ -1,6 +1,6 @@
 # AI Business Audit Tool
 
-### Input your data → get clear problems and actions in seconds
+### Input your data and get clear problems and actions in seconds
 
 Built for teams that don’t know what to fix first.
 
