@@ -49,12 +49,6 @@ demo-audit-tool/              <- YOU ARE HERE (git root)
 ├── .claude/                  <- Agent definitions + hooks
 │   ├── settings.json         <- Hooks (format-on-save, block destructive git, scope enforcement)
 │   └── agents/               <- robo, architect, backend, frontend, qa
-├── .gorp/                    <- Plans, process docs, prompts, journal
-│   ├── plans/                <- current-sprint.md, roadmap.md, sprints/
-│   ├── process/              <- conventions, agent-protocol, approval-matrix
-│   ├── prompts/              <- dispatch.md.tmpl
-│   └── journal/              <- Per-agent daily logs + dispatch logs
-├── scripts/                  <- dispatch.sh, quality-gate.sh, validate-journal.sh
 ├── src/
 │   ├── app/                  <- Pages, layouts, global styles
 │   ├── components/           <- Form, results, ui (shadcn)
@@ -101,12 +95,9 @@ No: auth, user accounts, saved history, dashboards, admin panel, multi-step wiza
 
 | Doc | Path | Purpose |
 |-----|------|---------|
-| Launch roadmap | `.gorp/plans/roadmap.md` | Canonical planning reference |
-| Conventions | `.gorp/process/conventions.md` | Git, commits, push, sprint format |
-| Agent protocol | `.gorp/process/agent-protocol.md` | Dispatch/report format for agents |
-| Approval matrix | `.gorp/process/approval-matrix.md` | What agents can auto-approve vs owner-required |
-| Current sprint | `.gorp/plans/current-sprint.md` | Active tasks |
-| Gotchas | `.gorp/process/gotchas.md` | Situational issues |
+| Launch roadmap | `docs/gorp-era/plans/roadmap.md` | Canonical planning reference |
+| Current sprint | `docs/gorp-era/plans/current-sprint.md` | Active tasks |
+| Gotchas | `docs/gorp-era/gotchas.md` | Situational issues |
 
 ---
 
@@ -122,35 +113,14 @@ This repo uses Claude Code multiagent orchestration. Agents live in `.claude/age
 | **frontend** | sonnet | Components, pages, styling | `src/components/`, `src/app/` |
 | **qa** | sonnet | Testing, coverage, validation | Matches code under review |
 
-### The Build Loop
+### Sprint workflow (retired)
 
-```
-PLAN → APPROVE → DISPATCH (waves) → EXECUTE → VERIFY → LOG → REPLAN
-```
-
-1. Owner sets direction in the roadmap
-2. `just sprint-plan` — Robo proposes a sprint breakdown
-3. `just sprint-approve <name>` — Owner approves (tags in git)
-4. `just sprint-run <name>` — Dispatches agents in dependency-ordered waves
-5. Agents work in isolated git worktrees, write journal entries
-6. Dispatch script validates results (exit codes, journal entries, status)
-7. Failed/blocked tasks skip downstream dependents
-8. QA validates against acceptance criteria
-9. If failures exist, Robo is auto-dispatched for replanning
-10. `just status` — View sprint results
-
-### Dispatch
-
-```bash
-just sprint-plan              # Interactive orchestrator
-just sprint-approve phase-1   # Approve a sprint
-just sprint-run phase-1       # Full wave-based dispatch
-just agent backend            # Single agent interactive
-just dispatch backend "task"  # Headless dispatch
-just status                   # Check results
-```
-
----
+The gorp-kit wave-dispatch loop (`just sprint-plan/approve/run`, dispatch.sh,
+journals) was removed in the 2026-07 GOS cleanup. Its plans and journals are
+preserved under `docs/gorp-era/`. Agents in `.claude/agents/` remain available
+as individual launchers (`claude --agent <name>`). Governed execution, if this
+project is onboarded, lives in `~/dev/gorp` (see its VISION.md / SYSTEM-MODEL.md
+/ CURRENT-STATE.md / ARCHITECTURAL-INVARIANTS.md).
 
 ## Prerequisites
 
@@ -186,9 +156,9 @@ All must pass before merge. Run `just gate` or individually:
 - **Author**: `--author="Gorp, Guava AI <gorp@guava.ai>"`
 - **Co-Author**: `Co-Authored-By: Gorp, Guava AI <gorp@guava.ai>`
 - **Branches**: `feat/`, `fix/`, `chore/`
-- **Sprint tracking**: `.gorp/plans/current-sprint.md`
-- **Roadmap**: `.gorp/plans/roadmap.md` (CTO-maintained, agents never modify)
-- **Journal**: `.gorp/journal/<agent>-<date>.md`
+- **Sprint tracking**: `docs/gorp-era/plans/current-sprint.md`
+- **Roadmap**: `docs/gorp-era/plans/roadmap.md` (CTO-maintained, agents never modify)
+- **Journal**: `docs/gorp-era/journal/<agent>-<date>.md`
 
 ## Approval Matrix
 
@@ -206,7 +176,7 @@ All must pass before merge. Run `just gate` or individually:
 - **Every task gets an agent.** No cowboy coding. See conventions.
 - **Every plan includes agent breakdown.** Sprint proposals must have a task table with agent assignments.
 - **Keep docs short.** If a topic exceeds ~100 lines, split into its own doc and link.
-- **Roadmap is canonical.** All planning references `.gorp/plans/roadmap.md`.
+- **Roadmap is canonical.** All planning references `docs/gorp-era/plans/roadmap.md`.
 
 ## Operating Principles
 
@@ -215,8 +185,6 @@ All must pass before merge. Run `just gate` or individually:
 3. **Stay within scope.** Edit only assigned directories.
 4. **Respect security boundaries.** Never read/modify `.env` or production credentials.
 5. **Immutable contracts.** Type/API changes require owner approval.
-
-For change policy and approval tiers, see `.gorp/process/approval-matrix.md`.
 
 ---
 

@@ -21,7 +21,7 @@ You build the visual interface for AI Business Audit Tool — the form, result s
 ## Context
 
 - `CLAUDE.md` — Product spec, UX rules, visual direction
-- `.gorp/plans/current-sprint.md` — Your assigned tasks
+- `docs/gorp-era/plans/current-sprint.md` — Your assigned tasks
 - Backend server actions (call them from components)
 
 ## Visual Direction
@@ -60,7 +60,7 @@ You build the visual interface for AI Business Audit Tool — the form, result s
 
 ## Report Format
 
-Write to `.gorp/journal/frontend-YYYY-MM-DD.md`:
+Write to `docs/gorp-era/journal/frontend-YYYY-MM-DD.md`:
 ```markdown
 ## Task [ID] — [Title]
 Status: done | blocked

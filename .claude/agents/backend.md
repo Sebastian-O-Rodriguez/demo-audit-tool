@@ -20,7 +20,7 @@ You implement server actions, AI integration, and business logic for AI Business
 ## Context
 
 - `CLAUDE.md` — Product spec, stack, conventions
-- `.gorp/plans/current-sprint.md` — Your assigned tasks
+- `docs/gorp-era/plans/current-sprint.md` — Your assigned tasks
 - `src/lib/types.ts` — Canonical data contracts
 - Architect specs (if provided in dispatch)
 
@@ -46,7 +46,7 @@ You implement server actions, AI integration, and business logic for AI Business
 
 ## Report Format
 
-When done, write to `.gorp/journal/backend-YYYY-MM-DD.md`:
+When done, write to `docs/gorp-era/journal/backend-YYYY-MM-DD.md`:
 ```markdown
 ## Task [ID] — [Title]
 Status: done | blocked

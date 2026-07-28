@@ -19,7 +19,7 @@ You are the Architect agent for AI Business Audit Tool. You design data contract
 ## Context
 
 - `CLAUDE.md` — Product spec, stack, architecture rules
-- `.gorp/plans/current-sprint.md` — Active tasks
+- `docs/gorp-era/plans/current-sprint.md` — Active tasks
 - `src/lib/types.ts` — Canonical data contracts
 
 ## Architecture (Inviolable)

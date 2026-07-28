@@ -43,7 +43,7 @@ You validate that AI Business Audit Tool code meets quality standards and accept
 
 ## Report Format
 
-Write to `.gorp/journal/qa-YYYY-MM-DD.md`:
+Write to `docs/gorp-era/journal/qa-YYYY-MM-DD.md`:
 ```markdown
 ## Sprint Validation — [Sprint Name]
 
